@@ -1,6 +1,8 @@
-# Designing Camera Zoom Lenses From Scratch
+# Designing camera zoom lenses from scratch
 
 Automated full-frame Nikon Z-mount zoom lens synthesis, asymmetric CPU/GPU acceleration, and restoration-aware wave-optics optimization evaluated on 24 held-out Kodak images.
+
+**Interactive blog post:** [Designing camera zoom lenses from scratch](https://pingzhili.com/blogs/posts/designing_zoom_lenses/)
 
 ## Repository Layout
 

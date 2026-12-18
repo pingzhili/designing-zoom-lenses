@@ -1,7 +1,7 @@
 ---
 title: "Designing camera zoom lenses from scratch"
 description: "We built an automated solver that turns target lens specifications into full-frame zoom designs passing 19 physical checks, accelerated ray tracing across CPU and GPU, and tested when optimizing optics for software restoration beats optimizing for sharpness."
-date: 2026-12-17T18:00:00-05:00
+date: 2026-12-17
 tldr: "We built an automated pipeline that designs full-frame zoom lenses from target specifications alone, then optimizes those optics for neural image restoration. On a 14-element 24–70 mm f/4 lens, optimizing for restoration beat optimizing for sharpness by up to 0.55 dB on 24 held-out Kodak images. On a 10-element lens with a tighter starting blur, the ranking flipped by up to 0.36 dB. Each lens uses one random initialization."
 tags:
   - Computational Optics
@@ -22,7 +22,7 @@ Basic geometry kills that dream before you trace a single ray. The f-number is s
 
 On realistic targets like a full-frame 24–70 mm f/4 zoom, optical engineers normally start from an existing lens layout and hand-tune it in commercial software for weeks, while generic optimizers struggle from scratch. That raises two questions. First, can an automated solver design a physically valid full-frame zoom purely from target specs, without copying an existing human-made lens? Second, if a neural network cleans up the sensor output afterward, does optimizing the glass for software recovery produce better photos than optimizing for raw optical sharpness?
 
-This post is a preliminary toy example. Real commercial lenses still require complex anti-reflection coatings, thermal compensation, autofocus mechanics, and months of tolerance tuning, yet even this simplified setup turns up interesting insights about optimization and computational imaging.
+This post is a preliminary toy example. Real commercial lenses still require complex anti-reflection coatings, thermal compensation, autofocus mechanics, and months of tolerance tuning, yet even this simplified setup turns up interesting insights about optimization and computational imaging. All code, benchmarks, and exported lens prescriptions are available on [GitHub](https://github.com/pingzhili/designing-zoom-lenses).
 
 <figure class="zoom-media">
   <video autoplay loop muted playsinline preload="metadata" poster="/blogs/zoom-optics/media/optimization.webp" style="width:100%;border-radius:16px;display:block;">
@@ -178,7 +178,7 @@ Even more revealing is what happened at low frequencies. Because the MTF objecti
   <video autoplay loop muted playsinline preload="metadata" poster="/blogs/zoom-optics/media/codesign.webp" style="width:100%;border-radius:16px;display:block;">
     <source src="/blogs/zoom-optics/media/codesign.mp4" type="video/mp4">
   </video>
-  <figcaption><strong>Video 2.</strong> Side-by-side comparison across three exposure levels: 14-element base design (`427 g`) versus 10-element Wiener-optimized design (`307 g`), showing color blur patterns, frequency transfer, and simulated Kodak crops.</figcaption>
+  <figcaption><strong>Video 2.</strong> Side-by-side comparison across three exposure levels: 14-element base design (427 g) versus 10-element Wiener-optimized design (307 g), showing color blur patterns, frequency transfer, and simulated Kodak crops.</figcaption>
 </figure>
 
 Drag the sliders below to sweep detail frequency from `5` to `110 lp/mm`, toggle exposure levels, and slide the curtain across simulated Kodak restorations comparing the 14-element base design and the 10-element Wiener-optimized design.
@@ -218,8 +218,6 @@ Three engineering choices deliver these speedups while matching the double-preci
 </figure>
 
 Pulling everything together, an automated solver can now pass all 19 physical checks on full-frame 3× zooms from specs alone, while wider 5× and 10× zooms remain an open challenge. Just as importantly, optimizing for optical sharpness and optimizing for restored photographs do not always pick the same lens, and low-frequency blur spread offers a clean physical explanation. Each lens here starts from one random seed and uses a simulated Bayer sensor, omitting pixel crosstalk, microlens falloff, and a full camera color pipeline. Mapping out when each objective wins in general will take a wider sweep of independently initialized designs.
-
----
 
 [^seednote]: All paired CPU runs share random seed 1. The 19/19-passing base designs and the eight-row specification table use seed 0.
 

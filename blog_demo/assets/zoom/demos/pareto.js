@@ -24,7 +24,8 @@ function scatter(el, points, selected, optical) {
   const x0 = Math.min(...masses), x1 = Math.max(...masses);
   const y0 = Math.min(...values), y1 = Math.max(...values);
   const X = v => 58 + (w-88)*v, Y = v => h-58 - (h-105)*v;
-  c.fillText(optical ? 'Optical Q30 MTF' : 'Linear RGB PSNR (dB)', 0, 17);
+  c.textAlign = 'left';
+  c.fillText(optical ? 'Optical Q30 MTF' : 'Linear RGB PSNR (dB)', 8, 17);
   for (let j = 0; j <= 4; j++) {
     const t = j/4;
     c.textAlign = 'right';

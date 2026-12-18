@@ -81,6 +81,9 @@
   font-weight: 600;
   color: var(--text-color, #141413);
 }
+[data-manifest] details .katex-display {
+  font-size: 0.9em;
+}
 
 /* Give Goldmark tables and wrapped preview tables the same scroll box. */
 [data-manifest] table {
