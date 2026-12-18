@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="DejaVu Sans, Helvetica, sans-serif">
+  <rect width="1200" height="430" fill="#FAF9F5"/>
+  <rect x="15" y="142" width="180" height="132" rx="16" fill="#EFEEE5"/>
+  <rect x="211" y="142" width="376" height="132" rx="16" fill="#EFEEE5"/>
+  <rect x="603" y="142" width="180" height="132" rx="16" fill="#EFEEE5"/>
+  <rect x="799" y="142" width="386" height="132" rx="16" fill="#EFEEE5"/>
+  <rect x="25" y="165" width="160" height="86" rx="12" fill="#D4E2DF"/>
+  <rect x="221" y="165" width="160" height="86" rx="12" fill="#EED4CB"/>
+  <rect x="417" y="165" width="160" height="86" rx="12" fill="#EED4CB"/>
+  <rect x="613" y="165" width="160" height="86" rx="12" fill="#E9DCBC"/>
+  <rect x="809" y="165" width="170" height="86" rx="12" fill="#E5CDD4"/>
+  <rect x="1015" y="165" width="160" height="86" rx="12" fill="#EED4CB"/>
+  <path d="M185 208H214 M381 208H410 M577 208H606" stroke="#6C6B67" stroke-width="2" fill="none"/>
+  <path d="M211 203l9 5-9 5z M407 203l9 5-9 5z M603 203l9 5-9 5z" fill="#6C6B67"/>
+  <path d="M773 208H802 M979 208H1008" stroke="#C46586" stroke-width="3" fill="none"/>
+  <path d="M798 202l10 6-10 6z M1004 202l10 6-10 6z" fill="#C46586"/>
+  <g text-anchor="middle" font-size="14" font-weight="bold" fill="#1D1D1F">
+    <text x="105" y="201">Target Specs</text>
+    <text x="301" y="201">Analytic Focus</text>
+    <text x="497" y="201">Smooth Penalties</text>
+    <text x="693" y="201">Physical Checks</text>
+    <text x="894" y="201">Wave Polishing</text>
+    <text x="1095" y="201">Image Restorer</text>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#6C6B67">
+    <text x="105" y="225">Focal range, f-number</text>
+    <text x="301" y="225">Trust-region CPU trace</text>
+    <text x="497" y="225">Staged FOV, catalog glass</text>
+    <text x="693" y="225">19 checks, 7-color wave</text>
+    <text x="894" y="225">MTF or Wiener on GPU</text>
+    <text x="1095" y="225">U-Net on frozen optics</text>
+  </g>
+  <circle cx="967" cy="393" r="4" fill="#6C6B67"/>
+  <circle cx="1072" cy="393" r="4" fill="#C46586"/>
+  <text x="978" y="397" font-size="11" fill="#6C6B67">CPU ray stage</text>
+  <text x="1083" y="397" font-size="11" fill="#6C6B67">GPU wave stage</text>
+</svg>

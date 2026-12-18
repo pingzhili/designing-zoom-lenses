@@ -1,0 +1,131 @@
+{
+  "hardware": {
+    "processor": "x86_64",
+    "machine": "x86_64",
+    "cpu_count": 32,
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "requested_device": "cuda",
+    "device": "cuda",
+    "numba_threads": 256,
+    "torch_threads": 1,
+    "openblas_threads": 1,
+    "python": "3.12.4",
+    "torch": "2.5.1",
+    "numba": "0.68.1",
+    "numpy": "2.5.5",
+    "cuda": "12.4",
+    "gpu": "NVIDIA RTX A6000",
+    "vram_bytes": 50907774976
+  },
+  "spec": "dev_24_70_f4",
+  "seed": 0,
+  "synthesis_ms": 1912.9868359304965,
+  "tracing": {
+    "zooms": 4,
+    "wavelengths": 5,
+    "rays_per_wavelength": 65,
+    "eager": {
+      "ms_eval": 148.8607550660769,
+      "ns_inter": 3948.5611423362575,
+      "intersections": 37700,
+      "survivors": 1231
+    },
+    "newton": {
+      "ms_eval": 11.147873010486364,
+      "ns_inter": 308.4464891396814,
+      "intersections": 36142,
+      "common_survivors": 1231,
+      "mask_mismatches": 0,
+      "max_abs_xy_mm": 3.090860900556436e-13
+    },
+    "citardauq": {
+      "ms_eval": 2.837517554871738,
+      "ns_inter": 78.51025274948088,
+      "intersections": 36142,
+      "common_survivors": 1231,
+      "mask_mismatches": 0,
+      "max_abs_xy_mm": 3.82804898890754e-12
+    },
+    "simd": {
+      "ms_eval": 1.0910809971392155,
+      "ns_inter": 30.18872771676209,
+      "intersections": 36142,
+      "common_survivors": 1231,
+      "mask_mismatches": 0,
+      "max_abs_xy_mm": 5.785594225926616e-12
+    }
+  },
+  "solver": {
+    "res": {
+      "ms_eval": 1.4279596973210573,
+      "intersections": 38526,
+      "ns_inter": 37.06483147279908
+    },
+    "jac_serial": {
+      "ms_eval": 154.39729237308106,
+      "intersections": 4083756,
+      "ns_inter": 37.80766832618821
+    },
+    "jac_parallel": {
+      "ms_eval": 9.17992771913608,
+      "intersections": 4083756,
+      "ns_inter": 2.247912881948892
+    },
+    "parallel_speedup": 16.81900959320531,
+    "max_abs_jac_diff": 0.0
+  },
+  "scaling": [
+    {
+      "workers": 1,
+      "jac_per_seed": 20,
+      "wall_s": 3.0781262959353626,
+      "jac_per_s": 6.497459193409256,
+      "speedup": 1.0
+    },
+    {
+      "workers": 4,
+      "jac_per_seed": 20,
+      "wall_s": 3.2489050570875406,
+      "jac_per_s": 24.623680469048693,
+      "speedup": 3.789739917724439
+    },
+    {
+      "workers": 8,
+      "jac_per_seed": 20,
+      "wall_s": 3.342727211304009,
+      "jac_per_s": 47.86510830406154,
+      "speedup": 7.3667424264262955
+    },
+    {
+      "workers": 16,
+      "jac_per_seed": 20,
+      "wall_s": 3.3329038019292057,
+      "jac_per_s": 96.01237209870035,
+      "speedup": 14.776910364607012
+    }
+  ],
+  "mdft": {
+    "n_grid": 84,
+    "psf_size": 193,
+    "wavelengths": 5,
+    "complex128_ms_bundle": 31.209548376500607,
+    "mixed_ms_bundle": 2.5294549763202667,
+    "speedup": 12.338447874610049,
+    "max_abs_psf": 5.915518356056212e-10,
+    "max_abs_mtf30": 9.071827394846466e-08
+  },
+  "training": {
+    "batch_size": 16,
+    "patch_size": 128,
+    "steps": 50,
+    "float32": {
+      "ms_step": 35.455227782949805,
+      "patches_per_s": 451.27336645385475
+    },
+    "bfloat16": {
+      "ms_step": 16.983294021338224,
+      "patches_per_s": 942.102278856929
+    },
+    "speedup": 2.0876531807317824
+  }
+}
